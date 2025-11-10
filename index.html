@@ -6,6 +6,234 @@
   <title>Amit Prasad — Portfolio</title>
   <meta name="description" content="Amit Prasad • Generative AI & Platform Delivery portfolio site." />
   <meta name="theme-color" content="#0b0c10" id="theme-color-meta" />
-  <!-- HTML content truncated for brevity in this environment test -->
-  <body>Canvas version included in zip.</body>
+  <style>
+    :root{
+      --bg:#0b0c10; --surface:#0f1117; --muted:#9aa4b2; --text:#e6e6e6; --brand:#60a5fa; --ring:#3b82f6; --card:#111318; --max:1100px;
+    }
+    html[data-theme="light"]{
+      --bg:#f7f7fb; --surface:#ffffff; --muted:#596273; --text:#0b0c10; --brand:#2563eb; --ring:#1d4ed8; --card:#ffffff;
+    }
+
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;font:16px/1.6 system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, Helvetica, Arial; background:
+      radial-gradient(1000px 700px at 100% -10%, rgba(96,165,250,.18), transparent),
+      radial-gradient(800px 600px at -10% 120%, rgba(168,85,247,.15), transparent),
+      var(--bg);
+      color:var(--text);
+      transition: background-color .25s ease, color .25s ease;
+    }
+
+    /* Layout */
+    .shell{max-width:var(--max); margin:0 auto; padding:20px 20px 48px}
+    header{position:sticky; top:0; z-index:50; backdrop-filter:saturate(140%) blur(8px); background:linear-gradient(180deg, color-mix(in oklab, var(--surface) 55%, transparent), transparent);}    
+    .nav{display:flex; align-items:center; gap:16px; padding:10px 0}
+    .me{display:flex; align-items:center; gap:12px}
+    .avatar{width:40px; height:40px; border-radius:999px; object-fit:cover; border:2px solid color-mix(in oklab, var(--surface) 60%, white 10%)}
+    .brand{font-weight:700; letter-spacing:.2px}
+    nav ul{list-style:none; display:flex; gap:16px; padding:0; margin:0 0 0 auto}
+    nav a{color:var(--muted); text-decoration:none; padding:8px 10px; border-radius:10px}
+    nav a:focus-visible{outline:3px solid var(--ring); outline-offset:2px}
+    nav a:hover{color:var(--text); background:color-mix(in oklab, var(--surface) 88%, white 4%)}
+
+    /* Theme toggle button */
+    .icon-btn{margin-left:8px; display:inline-flex; align-items:center; justify-content:center; width:38px; height:38px; border-radius:10px; border:1px solid color-mix(in oklab, var(--surface) 70%, white 12%); background:linear-gradient(180deg, color-mix(in oklab, var(--surface) 30%, white 6%), color-mix(in oklab, var(--surface) 85%, black 6%)); color:var(--text); cursor:pointer}
+    .icon-btn:focus-visible{outline:3px solid var(--ring); outline-offset:2px}
+
+    /* Hero */
+    .hero{display:grid; grid-template-columns:1.3fr .9fr; gap:24px; align-items:center; padding:32px 0 10px}
+    .kicker{color:var(--muted); font-weight:600; letter-spacing:.14em; text-transform:uppercase; font-size:12px}
+    h1{font-size:clamp(32px, 6vw, 56px); line-height:1.1; margin:8px 0 12px; letter-spacing:-.02em}
+    .tag{font-size:clamp(14px,2.4vw,18px); color:var(--muted)}
+    .cta-row{display:flex; gap:12px; margin-top:18px}
+    .btn{display:inline-flex; align-items:center; gap:8px; padding:10px 14px; border-radius:12px; text-decoration:none; color:var(--text); border:1px solid color-mix(in oklab, var(--surface) 70%, white 12%); background:linear-gradient(180deg, color-mix(in oklab, var(--surface) 30%, white 6%), color-mix(in oklab, var(--surface) 85%, black 6%)); box-shadow:0 8px 24px rgba(0,0,0,.15)}
+
+    /* Sections */
+    section{margin-top:42px; background:color-mix(in oklab, var(--surface) 92%, transparent); border:1px solid color-mix(in oklab, var(--surface) 70%, white 10%); border-radius:18px; padding:22px}
+    section header{position:unset; backdrop-filter:none; background:none; padding:0}
+    h2{margin:0 0 10px; font-size:22px}
+    .muted{color:var(--muted)}
+
+    /* Work history timeline */
+    .timeline{margin:8px 0 0; padding:0; list-style:none}
+    .timeline li{display:grid; grid-template-columns:140px 1fr; gap:16px; padding:14px 0; border-bottom:1px dashed color-mix(in oklab, var(--surface) 65%, white 8%)}
+    .timeline li:last-child{border-bottom:0}
+    .when{font-variant-numeric:tabular-nums; color:var(--muted)}
+    .role{font-weight:600}
+
+    /* Cards */
+    .cards{display:grid; grid-template-columns:repeat(12,1fr); gap:16px}
+    .card{grid-column:span 12; padding:16px; border-radius:14px; border:1px solid color-mix(in oklab, var(--surface) 65%, white 10%)}
+    .card h3{margin:0 0 6px; font-size:18px}
+    .card p{margin:0}
+    @media(min-width:860px){ .card{grid-column:span 6} }
+
+    /* Footer */
+    footer{margin:28px 0 0; text-align:center; color:var(--muted); font-size:14px}
+
+    /* Mobile */
+    @media(max-width:900px){ .hero{grid-template-columns:1fr; text-align:left} nav ul{display:none} }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="shell nav">
+      <div class="me">
+        <img class="avatar" src="images/profile.jpg" alt="Portrait of Amit Prasad" loading="lazy" />
+        <div class="brand">Amit Prasad</div>
+      </div>
+      <nav aria-label="Primary">
+        <ul>
+          <li><a href="#about">About</a></li>
+          <li><a href="#work">Experience</a></li>
+          <li><a href="#projects">Work</a></li>
+          <li><a href="#links">Links</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+      <button id="theme-toggle" class="icon-btn" aria-label="Toggle dark and light theme" title="Toggle theme" aria-pressed="false">
+        <!-- Sun/Moon icon swaps via JS -->
+        <svg id="icon-sun" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="display:none"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+        <svg id="icon-moon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main class="shell" id="top">
+    <section class="hero" aria-labelledby="hero-title">
+      <div>
+        <div class="kicker">Generative AI • Platforms</div>
+        <h1 id="hero-title">I build AI‑native systems that actually ship.</h1>
+        <p class="tag">Senior ML/GenAI engineer focused on platform delivery, reliability, and measurable impact.</p>
+        <div class="cta-row">
+          <a class="btn" href="#contact" aria-label="Contact Amit">Contact</a>
+          <a class="btn" href="#projects" aria-label="See Amit's work">See work</a>
+        </div>
+      </div>
+      <div>
+        <img src="images/profile.jpg" alt="Amit Prasad headshot" style="width:100%; max-width:320px; border-radius:20px; border:1px solid color-mix(in oklab, var(--surface) 65%, white 10%); display:block; margin:0 auto;"/>
+      </div>
+    </section>
+
+    <section id="about" aria-labelledby="about-h">
+      <h2 id="about-h">About</h2>
+      <p class="muted">2–3 lines about you. Example: I ship AI platforms end‑to‑end — from data and retrieval to evaluation, cost/perf, and deployment — using AWS Bedrock, OpenAI, and OSS stacks.</p>
+    </section>
+
+    <section id="work" aria-labelledby="work-h">
+      <h2 id="work-h">Experience</h2>
+      <ul class="timeline">
+        <li>
+          <div class="when">2025–Present</div>
+          <div>
+            <div class="role">Senior Role — Company Name</div>
+            <div class="muted">Brief responsibility/impact.</div>
+          </div>
+        </li>
+        <li>
+          <div class="when">2023–2025</div>
+          <div>
+            <div class="role">Role — Company</div>
+            <div class="muted">Key achievements or team.</div>
+          </div>
+        </li>
+        <li>
+          <div class="when">2020–2023</div>
+          <div>
+            <div class="role">Role — Company</div>
+            <div class="muted">Focus area / shipped outcomes.</div>
+          </div>
+        </li>
+      </ul>
+    </section>
+
+    <section id="projects" aria-labelledby="projects-h">
+      <h2 id="projects-h">Selected Work</h2>
+      <div class="cards">
+        <article class="card" aria-labelledby="p1">
+          <h3 id="p1">AI Platform</h3>
+          <p class="muted">Reduced inference cost by 38% using distillation + caching; P95 latency &lt; 800ms across 50k docs.</p>
+        </article>
+        <article class="card" aria-labelledby="p2">
+          <h3 id="p2">RAG for Support</h3>
+          <p class="muted">90%+ answer coverage, integrated eval harness; cut ticket backlog by 35%.</p>
+        </article>
+        <article class="card" aria-labelledby="p3">
+          <h3 id="p3">Agentic Workflow</h3>
+          <p class="muted">Automated triage and enrichment; saved 120 hrs/month for Ops.</p>
+        </article>
+        <article class="card" aria-labelledby="p4">
+          <h3 id="p4">Talks & OSS</h3>
+          <p class="muted">Link out to repos, slides, demos.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="links" aria-labelledby="links-h">
+      <h2 id="links-h">Links</h2>
+      <ul class="muted" style="margin:8px 0 0 18px">
+        <li><a href="#" target="_blank" rel="me noopener noreferrer">Medium Articles</a></li>
+        <li><a href="#" target="_blank" rel="me noopener noreferrer">Stack Overflow</a></li>
+        <li><a href="#" target="_blank" rel="me noopener noreferrer">LinkedIn</a></li>
+        <li><a href="#" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+      </ul>
+    </section>
+
+    <section id="contact" aria-labelledby="contact-h">
+      <h2 id="contact-h">Contact</h2>
+      <p class="muted">Prefer email for faster replies.</p>
+      <p>Email: <a href="mailto:you@example.com">you@example.com</a> · Phone: <a href="tel:+91XXXXXXXXXX">+91 XXXXX XXXXX</a></p>
+    </section>
+
+    <footer>© <span id="year"></span> Amit Prasad · <a href="#top" class="muted" style="text-decoration:none">Back to top ↑</a></footer>
+  </main>
+
+  <script>
+    // Respect saved preference or system preference on first load
+    (function initTheme(){
+      const saved = localStorage.getItem('theme');
+      const prefersLight = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches;
+      const html = document.documentElement;
+      if(saved === 'light' || saved === 'dark'){
+        html.setAttribute('data-theme', saved);
+      } else {
+        html.setAttribute('data-theme', prefersLight ? 'light' : 'dark');
+      }
+      updateThemeUI();
+    })();
+
+    function setTheme(theme){
+      const html = document.documentElement;
+      html.setAttribute('data-theme', theme);
+      localStorage.setItem('theme', theme);
+      updateThemeUI();
+    }
+
+    function updateThemeUI(){
+      const theme = document.documentElement.getAttribute('data-theme');
+      const isLight = theme === 'light';
+      document.getElementById('icon-sun').style.display = isLight ? 'block' : 'none';
+      document.getElementById('icon-moon').style.display = isLight ? 'none' : 'block';
+      const meta = document.getElementById('theme-color-meta');
+      meta.setAttribute('content', isLight ? '#f7f7fb' : '#0b0c10');
+      const btn = document.getElementById('theme-toggle');
+      if(btn){ btn.setAttribute('aria-pressed', (!isLight).toString()); btn.setAttribute('aria-label', isLight ? 'Switch to dark theme' : 'Switch to light theme'); }
+    }
+
+    document.getElementById('theme-toggle').addEventListener('click', function(){
+      const current = document.documentElement.getAttribute('data-theme');
+      setTheme(current === 'light' ? 'dark' : 'light');
+    });
+
+    // Live update if user changes OS preference and no explicit choice saved
+    if(!localStorage.getItem('theme') && window.matchMedia){
+      window.matchMedia('(prefers-color-scheme: light)').addEventListener('change', e => {
+        document.documentElement.setAttribute('data-theme', e.matches ? 'light' : 'dark');
+        updateThemeUI();
+      });
+    }
+
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
 </html>
